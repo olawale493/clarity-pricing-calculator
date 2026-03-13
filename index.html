@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Clarity Studio Photography – Pricing Calculator</title>
+<style>
+  body {
+    font-family: 'Helvetica Neue', sans-serif;
+    background: #1C1C1C;
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+  .calculator {
+    background: #222;
+    border-radius: 20px;
+    padding: 30px;
+    max-width: 400px;
+    width: 100%;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+  }
+  h2 {
+    text-align: center;
+    color: #00FFD1;
+    margin-bottom: 30px;
+  }
+  .section {
+    margin-bottom: 25px;
+  }
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+  input[type=range] {
+    width: 100%;
+    accent-color: #7F00FF;
+    margin-bottom: 10px;
+  }
+  input[type=number] {
+    width: 80px;
+    padding: 5px;
+    border-radius: 8px;
+    border: none;
+    text-align: center;
+    font-weight: bold;
+  }
+  select {
+    width: 100%;
+    padding: 8px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+  }
+  .output {
+    font-size: 1.3em;
+    font-weight: bold;
+    color: #FF6EC7;
+    text-align: center;
+    margin-top: 15px;
+  }
+  .total {
+    font-size: 1.6em;
+    color: #00FFD1;
+    text-align: center;
+    margin-top: 30px;
+  }
+</style>
+</head>
+<body>
+
+<div class="calculator">
+  <h2>Clarity Studio Pricing</h2>
+
+  <!-- Session Cost -->
+  <div class="section">
+    <label>Session Hours: <span id="hoursVal">1</span> hrs</label>
+    <input type="range" id="hours" min="1" max="8" value="1">
+    <div>Rate per Hour: $<span id="hourlyRate">200</span></div>
+    <div class="output">Session Total: $<span id="sessionTotal">200</span></div>
+  </div>
+
+  <!-- Editing -->
+  <div class="section">
+    <label>Number of Images:</label>
+    <input type="number" id="images" min="1" max="50" value="1">
+    <div class="output">Editing Total: $<span id="editingTotal">50</span></div>
+  </div>
+
+  <!-- Album -->
+  <div class="section">
+    <label>Album Type:</label>
+    <select id="album">
+      <option value="100">Small Album - $100</option>
+      <option value="200">Medium Album - $200</option>
+      <option value="300">Large Album - $300</option>
+    </select>
+    <div class="output">Album Total: $<span id="albumTotal">100</span></div>
+  </div>
+
+  <!-- Total -->
+  <div class="total">
+    Total: $<span id="total">350</span>
+  </div>
+</div>
+
+<script>
+  const hoursSlider = document.getElementById('hours');
+  const hoursVal = document.getElementById('hoursVal');
+  const hourlyRate = 200; // Default rate
+  const sessionTotalEl = document.getElementById('sessionTotal');
+
+  const imagesInput = document.getElementById('images');
+  const editingTotalEl = document.getElementById('editingTotal');
+  const imageRate = 50;
+
+  const albumSelect = document.getElementById('album');
+  const albumTotalEl = document.getElementById('albumTotal');
+
+  const totalEl = document.getElementById('total');
+
+  function updateTotals() {
+    // Session
+    const hours = parseInt(hoursSlider.value);
+    hoursVal.textContent = hours;
+    const sessionTotal = hours * hourlyRate;
+    sessionTotalEl.textContent = sessionTotal;
+
+    // Editing
+    const images = parseInt(imagesInput.value);
+    const editingTotal = images * imageRate;
+    editingTotalEl.textContent = editingTotal;
+
+    // Album
+    const albumTotal = parseInt(albumSelect.value);
+    albumTotalEl.textContent = albumTotal;
+
+    // Total
+    const total = sessionTotal + editingTotal + albumTotal;
+    totalEl.textContent = total;
+  }
+
+  // Event listeners
+  hoursSlider.addEventListener('input', updateTotals);
+  imagesInput.addEventListener('input', updateTotals);
+  albumSelect.addEventListener('change', updateTotals);
+
+  // Initialize
+  updateTotals();
+</script>
+
+</body>
+</html>
